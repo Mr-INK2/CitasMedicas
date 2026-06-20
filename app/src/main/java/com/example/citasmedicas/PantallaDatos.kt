@@ -11,6 +11,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontStyle
 
 @Composable
 fun PantallaDatos(navController: NavController) {
@@ -20,6 +22,18 @@ fun PantallaDatos(navController: NavController) {
 
     var errorNombre   by remember { mutableStateOf("") }
     var errorTelefono by remember { mutableStateOf("") }
+
+    val context = LocalContext.current
+
+    var mensajeDelDia by remember {
+        mutableStateOf("Cargando mensaje del día...")
+    }
+
+    LaunchedEffect(Unit) {
+        obtenerMensajeDelDia(context) { resultado ->
+            mensajeDelDia = resultado
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -42,6 +56,14 @@ fun PantallaDatos(navController: NavController) {
             text = "Ingresa tus datos personales",
             fontSize = 14.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Text(
+            text = "\"$mensajeDelDia\"",
+            fontStyle = FontStyle.Italic,
+            color = MaterialTheme.colorScheme.primary
         )
 
         Spacer(modifier = Modifier.height(32.dp))
